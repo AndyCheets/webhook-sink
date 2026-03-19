@@ -11,11 +11,8 @@ permissions:
   contents: read
   packages: write
 
-variables:
-  project: webhook-sink
-
 env:
-  IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/${{ env.project }}
+  IMAGE_NAME: ghcr.io/${{ github.repository_owner }}/webhook-sink
   
 jobs:
 
