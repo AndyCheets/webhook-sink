@@ -1,0 +1,33 @@
+{
+    "name": "webhook-sink",
+    "build": {
+      "dockerfile": "Dockerfile",
+      "context": "."
+    },
+    "workspaceFolder": "/workspace",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+    "mounts": [
+      "source=sswc_gnr_sqlite,target=/data,type=volume"
+    ],
+    "remoteUser": "vscode",
+    "features": {},
+    "customizations": {
+      "vscode": {
+        "extensions": [
+          "ms-python.python",
+          "ms-python.vscode-pylance",
+          "ms-azuretools.vscode-docker",
+          "eamodio.gitlens"
+        ],
+        "settings": {
+          "python.defaultInterpreterPath": "/usr/local/bin/python"
+        }
+      }
+    },
+    "remoteEnv": {
+      "LOG_FILE": "/data/log.log",
+      "WEBHOOK_SHARED_SECRET": "kjhghssysyjhjkhs77627629hjhdhw"
+    },
+    "postCreateCommand": "pip install --upgrade pip && pip install -r src/requirements.txt",
+    "postStartCommand": "sudo chown -R vscode:vscode /data || true"
+  }
