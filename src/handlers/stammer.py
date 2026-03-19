@@ -34,3 +34,7 @@ async def stammer_webhook(
         status_code=202,
         content={"status": "accepted"}
     )
+
+@router.get("/stammer")
+async def root():
+    return {"status": "ok", "service": "stammer-webhook-sink"}
