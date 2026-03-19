@@ -1,7 +1,6 @@
 from fastapi import FastAPI, Request, Header, HTTPException
 from fastapi.responses import JSONResponse
 from src.handlers.stammer import router as stammer_router
-from src.handlers.test import router as test_router
 import logging
 import os
 
