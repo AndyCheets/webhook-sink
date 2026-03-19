@@ -27,3 +27,7 @@ app.include_router(test_router)
 @app.get("/health")
 async def health() -> dict:
     return {"status": "ok"}
+
+@app.get("/")
+async def root():
+    return {"status": "ok", "service": "webhook-sink"}
